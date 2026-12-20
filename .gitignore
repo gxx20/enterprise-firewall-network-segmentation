@@ -1,0 +1,48 @@
+# Firewall configuration backups
+*.xml
+*.xml.gz
+*.backup
+*.bak
+Backups/
+
+# Private keys and certificates
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+
+# VMware virtual machines
+*.vmx
+*.vmdk
+*.nvram
+*.vmsd
+*.vmsn
+*.vmem
+*.vmxf
+*.vmss
+*.lck/
+*.scoreboard
+VMs/
+
+# Installation media
+*.iso
+*.iso.gz
+ISO/
+
+# Packet captures
+*.pcap
+*.pcapng
+
+# Logs and temporary files
+*.log
+*.tmp
+.env
+.env.*
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
