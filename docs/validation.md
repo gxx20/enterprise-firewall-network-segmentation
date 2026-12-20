@@ -242,3 +242,47 @@ La consultation de la table d'états et la capture TCP complètent les tests app
 - [Architecture réseau](architecture.md)
 - [Politique de sécurité](firewall-rules.md)
 - [Plan d'adressage IP](../configs/network-plan.md)
+
+## 13. Captures des tests de validation
+
+### Vérification des services de WEB01
+
+La capture confirme le fonctionnement de Nginx et la présence des services HTTP et SSH sur le serveur.
+
+![Validation des services Nginx et SSH](../images/screenshots/09-nginx-service-validation.png)
+
+### Tests de segmentation LAN et DMZ
+
+Les résultats montrent que le service HTTP reste accessible tandis que les tentatives SSH et ICMP échouent.
+
+![Tests de segmentation réseau](../images/screenshots/11-lan-dmz-segmentation-tests.png)
+
+### Consultation du serveur web
+
+La page personnalisée du serveur WEB01 est accessible depuis le navigateur du poste CLIENT01-LAN.
+
+![Accès HTTP au serveur de la DMZ](../images/screenshots/14-dmz-web-access.png)
+
+### Analyse du trafic TCP
+
+La capture réalisée avec tcpdump montre les échanges TCP entre le poste utilisateur et le serveur web sur le port 80.
+
+![Capture TCP avec tcpdump](../images/screenshots/15-http-packet-capture.png)
+
+### Vérification des restrictions WAN
+
+Les tests PowerShell montrent l'échec des connexions entrantes sur les ports TCP 22, 80 et 443 de l'interface WAN.
+
+![Tests de connexion depuis le WAN](../images/screenshots/16-wan-access-restrictions.png)
+
+### Confirmation dans les journaux WAN
+
+Les événements enregistrés par pfSense permettent de confirmer le refus des connexions entrantes HTTP et HTTPS.
+
+![Journalisation des refus WAN](../images/screenshots/17-wan-firewall-logs.png)
+
+### Validation finale de la politique de sécurité
+
+Les derniers tests ont été effectués après la désactivation des règles permissives du LAN.
+
+![Validation finale des contrôles réseau](../images/screenshots/19-final-security-validation.png)

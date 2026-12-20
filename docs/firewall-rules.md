@@ -214,3 +214,29 @@ La politique de filtrage répond aux objectifs du laboratoire. Plusieurs amélio
 
 - [Architecture réseau](architecture.md)
 - [Plan d'adressage IP](../configs/network-plan.md)
+
+## 9. Configuration observée dans pfSense
+
+### Règles de la DMZ
+
+La configuration ci-dessous montre l'ordre des règles de filtrage, notamment l'exception DNS et le blocage des réseaux privés avant l'autorisation des accès web sortants.
+
+![Règles de filtrage DMZ](../images/screenshots/08-dmz-firewall-rules.png)
+
+### Durcissement du LAN
+
+Les règles générales IPv4 et IPv6 sont désactivées. Les autorisations restantes correspondent aux services nécessaires au poste utilisateur.
+
+![Politique de filtrage LAN](../images/screenshots/18-lan-least-privilege.png)
+
+### Journalisation des communications bloquées
+
+Les journaux permettent d'identifier les communications refusées entre les différentes zones réseau.
+
+![Journaux des flux bloqués](../images/screenshots/12-firewall-blocked-traffic.png)
+
+### Table d'états et traduction d'adresses
+
+Les entrées associées aux interfaces DMZ et WAN permettent de suivre la traduction des connexions sortantes de WEB01.
+
+![Table des états NAT](../images/screenshots/13-nat-state-table.png)

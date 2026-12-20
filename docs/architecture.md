@@ -111,3 +111,11 @@ Le laboratoire repose sur une seule instance de pfSense et un environnement virt
 ## Documentation associée
 
 - [Plan d'adressage IP](../configs/network-plan.md)
+
+## Configuration des réseaux virtuels
+
+La capture suivante présente les réseaux configurés dans VMware Virtual Network Editor.
+
+VMnet8 fournit l'accès au WAN simulé. VMnet3 et VMnet4 assurent respectivement la séparation du LAN et de la DMZ.
+
+![Configuration des réseaux VMware](../images/screenshots/01-vmware-network-topology.png)
